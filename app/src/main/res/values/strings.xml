@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Eatik</string>
+    <string name="menu_home">Home</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="open">Open Drawer</string>
+    <string name="close">Close Drawer</string>
+
+    <!-- TabLayout Menu -->
+    <string name="tab_menu_1">Makanan</string>
+    <string name="tab_menu_2">Minuman</string>
+
+    <string name="tab_text_1">Home</string>
+    <string name="tab_text_2">Profile</string>
+    <string name="tab_text_3">Settings</string>
+    <string name="content_tab_home">Welcome Home</string>
+    <string name="content_tab_profil">Change Your Profile Here</string>
+    <string name="content_tab_settings">Settings</string>
+
+
+
+    //tambah santri
+    <string name="Nama_makanan">Nama Makanan :</string>
+    <string name="Harga">Harga :</string>
+    <string name="Deskripsi">Deskripsi :</string>
+    <string name="Tambah_poto">Poto</string>
+    <string name="Btn_Simpan">Simpan</string>
+    <string name="Btn_Tambah">Tambah Data</string>
+</resources>

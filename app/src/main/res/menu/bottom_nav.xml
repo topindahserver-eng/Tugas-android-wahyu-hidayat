@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/img"
+        android:title="Home"
+        android:iconTint="@color/white"/>
+    <item
+        android:id="@+id/menuFragment"
+        android:icon="@drawable/img_1"
+        android:title="Menu" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/img_3"
+        android:title="Profile" />
+
+</menu>

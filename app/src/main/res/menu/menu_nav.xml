@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/menuFragment"
+            android:icon="@drawable/img_1"
+            android:title="Menu" />
+        <item
+            android:id="@+id/aboutFragment"
+            android:icon="@drawable/img_4"
+            android:title="About"/>
+
+    </group>
+
+    <item android:title="Settings">
+        <menu>
+
+        </menu>
+    </item>
+</menu>
