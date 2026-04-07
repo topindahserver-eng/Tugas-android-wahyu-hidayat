@@ -11,15 +11,17 @@ import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.eatik.databinding.FragmentMenuListBinding
+import com.example.eatik.data.repository.Result
 
 class MenuListFragment : Fragment() {
 
     private var _binding: FragmentMenuListBinding? = null
     private val binding get() = _binding!!
     
-    // Gunakan activityViewModels agar berbagi data yang sama dengan MenuFragment/HomeFragment
-    private val menuViewModel by activityViewModels<MenuViewModel>()
-
+    // Tambahkan factory di sini agar ViewModel bisa dibuat dengan benar
+    private val menuViewModel by activityViewModels<MenuViewModel> {
+        ViewModelFactory.getInstance(requireActivity())
+    }
     companion object {
         private const val ARG_KATEGORI = "arg_kategori"
 
@@ -54,25 +56,34 @@ class MenuListFragment : Fragment() {
         }
         binding.rvMenu.adapter = adapter
 
-        menuViewModel.menuItems.observe(viewLifecycleOwner) { menuItems ->
-            // Filter data berdasarkan kategori (case-insensitive)
-            val filteredList = if (kategoriTarget.isEmpty()) {
-                menuItems
-            } else {
-                menuItems.filter { it.kategori.equals(kategoriTarget, ignoreCase = true) }
+        menuViewModel.menuItems.observe(viewLifecycleOwner) { result ->
+            when (result) {
+                is Result.Loading -> {
+                    binding.progressBar.visibility = View.VISIBLE
+                }
+                is Result.Success -> {
+                    binding.progressBar.visibility = View.GONE
+                    val menuItems = result.data
+                    val filteredList = if (kategoriTarget.isEmpty()) {
+                        menuItems
+                    } else {
+                        menuItems.filter { it.kategori.equals(kategoriTarget, ignoreCase = true) }
+                    }
+                    adapter.submitList(filteredList)
+                }
+                is Result.Error -> {
+                    binding.progressBar.visibility = View.GONE
+                    Toast.makeText(requireContext(), "Error: ${result.error}", Toast.LENGTH_SHORT).show()
+                }
             }
-            adapter.submitList(filteredList)
         }
-        menuViewModel.isLoading.observe(viewLifecycleOwner) {
-            binding.progressBar.visibility = if (it) View.VISIBLE else View.GONE
-        }
+
         menuViewModel.message.observe(viewLifecycleOwner) { event ->
             event.getContentIfNotHandled()?.let { message ->
                 Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
             }
         }
     }
-
     private fun showDeleteConfirmation(id: Int, nama: String) {
         AlertDialog.Builder(requireContext())
             .setTitle("Hapus Menu")

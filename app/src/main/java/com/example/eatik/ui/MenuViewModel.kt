@@ -27,6 +27,9 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
     private val _message = MutableLiveData<Event<String>>()
     val message: LiveData<Event<String>> = _message
 
+    // Tambahkan properti ini agar bisa di-observe oleh fragment
+    val menuItems: LiveData<Result<List<MenuEntity>>> = repository.getMenu()
+
     fun getMenu(): LiveData<Result<List<MenuEntity>>> = repository.getMenu()
 
     fun postMenu(context: Context, nama: String, harga: Int, deskripsi: String, kategori: String, status: String, imageUri: Uri) {
